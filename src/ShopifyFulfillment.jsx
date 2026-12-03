@@ -18,21 +18,24 @@ const SERVICE_OPTIONS = {
 
 const DIM_PRESETS = {
   '20 x 25 x 5 (Default)': { length: 20.0, width: 25.0, height: 5.0 },
-  '30 x 40 x 15 (Metro Baby smallest)': { length: 30.0, width: 40.0, height: 15.0 },
   '30 x 20 x 15': { length: 30.0, width: 20.0, height: 15.0 },
   '40 x 30 x 20': { length: 40.0, width: 30.0, height: 20.0 },
   '60 x 40 x 30': { length: 60.0, width: 40.0, height: 30.0 },
   'Custom / Manual': null,
 };
 
-// Metro Baby's smallest parcel is 30 x 40 x 15 cm and 1 kg, so nothing goes out smaller or lighter than that.
+// Metro Baby ships from a short drop-down of box sizes. Each one sets the size and the weight together.
 const METRO_BABY = 'metrobaby';
-const METRO_MIN = { length: 30.0, width: 40.0, height: 15.0, weight: 1.0, presetName: '30 x 40 x 15 (Metro Baby smallest)' };
+const METRO_SIZES = [
+  { label: '30 x 20 x 15 - 1 kg',   length: 30.0, width: 20.0, height: 15.0, weight: 1.0 },   // the default
+  { label: '20 x 15 x 5 - 0.5 kg',  length: 20.0, width: 15.0, height: 5.0,  weight: 0.5 },
+  { label: '40 x 30 x 20 - 1 kg',   length: 40.0, width: 30.0, height: 20.0, weight: 1.0 },
+  { label: '60 x 40 x 30 - 2 kg',   length: 60.0, width: 40.0, height: 30.0, weight: 2.0 },
+];
+const METRO_DEFAULT = METRO_SIZES[0];
+const metroSizeFor = (e) => METRO_SIZES.find((m) => m.length === Number(e.length) && m.width === Number(e.width) && m.height === Number(e.height) && m.weight === Number(e.weight));
 
-const getAutoDimensionsFromWeight = (weightKg, businessId) => {
-  if (businessId === METRO_BABY && weightKg <= 2.0) {
-    return { length: METRO_MIN.length, width: METRO_MIN.width, height: METRO_MIN.height, presetName: METRO_MIN.presetName };
-  }
+const getAutoDimensionsFromWeight = (weightKg) => {
   if (weightKg < 1.0) {
     return { length: 20.0, width: 25.0, height: 5.0, presetName: '20 x 25 x 5 (Default)' };
   } else if (weightKg <= 2.0) {
@@ -624,9 +627,12 @@ export default function ShopifyFulfillment() {
 
     const calculatedWeight = itemsToDispatch.reduce((acc, i) => acc + i.dispatch_qty * i.unit_weight_kg, 0);
     const businessId = getActiveBusiness();
-    const minWeight = businessId === METRO_BABY ? METRO_MIN.weight : 0.1;
-    const weight = Math.max(parseFloat(calculatedWeight).toFixed(2), minWeight);
-    const autoDims = getAutoDimensionsFromWeight(weight, businessId);
+    const isMetro = businessId === METRO_BABY;
+    // Metro Baby starts every order on the default box (30 x 20 x 15, 1 kg). Pick another size from the drop-down.
+    const weight = isMetro ? METRO_DEFAULT.weight : Math.max(parseFloat(calculatedWeight).toFixed(2), 0.1);
+    const autoDims = isMetro
+      ? { length: METRO_DEFAULT.length, width: METRO_DEFAULT.width, height: METRO_DEFAULT.height, presetName: METRO_DEFAULT.label }
+      : getAutoDimensionsFromWeight(weight);
 
     // International takes priority over the domestic auto-detection --
     // detectedService only ever distinguishes Parcel Post vs Express
@@ -1703,6 +1709,21 @@ export default function ShopifyFulfillment() {
                             </select>
                           </td>
                           <td className="p-3">
+                            {getActiveBusiness() === METRO_BABY && (
+                              <select
+                                value={metroSizeFor(entry)?.label || 'custom'}
+                                onChange={(e) => {
+                                  const m = METRO_SIZES.find((x) => x.label === e.target.value);
+                                  if (!m) return;
+                                  handleUpdateQueueItem(idx, { length: m.length, width: m.width, height: m.height, weight: m.weight, presetName: m.label });
+                                  autoCheckedRef.current.delete(orderNumber);
+                                }}
+                                className="mb-1 w-full text-xs bg-white border border-slate-300 rounded px-1.5 py-1"
+                              >
+                                {METRO_SIZES.map((m) => <option key={m.label} value={m.label}>{m.label}</option>)}
+                                {!metroSizeFor(entry) && <option value="custom">Custom</option>}
+                              </select>
+                            )}
                             <div className="flex items-center gap-1">
                               <input
                                 type="number"
