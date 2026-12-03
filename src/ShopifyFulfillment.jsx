@@ -29,6 +29,7 @@ const METRO_BABY = 'metrobaby';
 const METRO_SIZES = [
   { label: '30 x 20 x 15 - 1 kg',   length: 30.0, width: 20.0, height: 15.0, weight: 1.0 },   // the default
   { label: '20 x 15 x 5 - 0.5 kg',  length: 20.0, width: 15.0, height: 5.0,  weight: 0.5 },
+  { label: '30 x 20 x 30 - 1 kg',   length: 30.0, width: 20.0, height: 30.0, weight: 1.0 },
   { label: '40 x 30 x 20 - 1 kg',   length: 40.0, width: 30.0, height: 20.0, weight: 1.0 },
   { label: '60 x 40 x 30 - 2 kg',   length: 60.0, width: 40.0, height: 30.0, weight: 2.0 },
 ];
