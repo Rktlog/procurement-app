@@ -199,6 +199,7 @@ export const MODULES = [
       },
       {
         path: '/sales-agent/po',
+        hidden: true, // not needed for now: out of the menu, still works if you open the address. Delete this line to bring it back.
         label: 'PO to DEAR',
         description: 'JC Gilmore purchase orders read from sales@, checked, and compared with what staff keyed. Nothing is written to DEAR.',
         icon: Receipt,
