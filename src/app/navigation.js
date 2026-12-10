@@ -12,6 +12,7 @@ import {
 //
 // `appId` matches the ids returned by the get_my_assigned_apps RPC.
 // `masterOnly` modules are shown to master admins only.
+// A page with `hidden: true` is left out of the menu and home screen but still opens from its address.
 export const MODULES = [
   {
     appId: 'product_search',
@@ -142,6 +143,7 @@ export const MODULES = [
     pages: [
       {
         path: '/inbox/mail',
+        hidden: true, // not needed for now: out of the menu, still works if you open the address. Delete this line to bring it back.
         label: 'Operations inbox',
         description: 'Email from suppliers and forwarders. I say what needs a reply, write it for you and build your morning to-do. Nothing is sent until you press Send.',
         icon: Inbox,
@@ -157,6 +159,7 @@ export const MODULES = [
     pages: [
       {
         path: '/sales-inbox/mail',
+        hidden: true, // not needed for now: out of the menu, still works if you open the address. Delete this line to bring it back.
         label: 'Sales inbox',
         description: 'Customer email from the sales mailbox. System notices are set aside, questions get a suggested reply from our stock and prices, and nothing is sent unless an admin switches sending on.',
         icon: Inbox,
@@ -172,6 +175,7 @@ export const MODULES = [
     pages: [
       {
         path: '/sales-inbox-view/mail',
+        hidden: true, // not needed for now: out of the menu, still works if you open the address. Delete this line to bring it back.
         label: 'Sales inbox (view only)',
         description: 'Customer email from the sales mailbox, including pre-orders. View only: the sales reps contact the customers.',
         icon: Inbox,
@@ -187,6 +191,7 @@ export const MODULES = [
     pages: [
       {
         path: '/sales-agent/watch',
+        hidden: true, // not needed for now: out of the menu, still works if you open the address. Delete this line to bring it back.
         label: 'Watch report',
         description: 'What lands in sales@, by job type, and how well the practice replies match what staff did.',
         icon: FileText,
@@ -272,7 +277,7 @@ export function visibleModules({ isMasterAdmin, userApps, business }) {
     if (m.masterOnly) return isMasterAdmin ? m : null;
     if (!business || !(business.modules || []).includes(m.appId)) return null;
     if (!isMasterAdmin && !userApps.includes(m.appId)) return null;
-    const pages = m.pages.filter((p) => pageAllowed(p, business));
+    const pages = m.pages.filter((p) => pageAllowed(p, business) && !p.hidden);
     return pages.length ? { ...m, pages } : null;
   }).filter(Boolean);
 }
