@@ -23,6 +23,8 @@ const WmsOrdersPage = lazy(() => import('./pages/WmsOrdersPage'));
 const WmsPurchasesPage = lazy(() => import('./pages/WmsPurchasesPage'));
 const WmsDropshipPage = lazy(() => import('./pages/WmsDropshipPage'));
 const WmsAssistantPage = lazy(() => import('./pages/WmsAssistantPage'));
+const WmsPickListPage = lazy(() => import('./pages/WmsPickListPage'));
+const WmsStockPage = lazy(() => import('./pages/WmsStockPage'));
 const InboxPage = lazy(() => import('./pages/InboxPage'));
 const SalesInboxPage = lazy(() => import('./pages/SalesInboxPage'));
 const PreOrdersPage = lazy(() => import('./pages/PreOrdersPage'));
@@ -73,6 +75,8 @@ function AuthGate() {
         <Route path="wms" element={<RequireApp appId="wms" />}>
           <Route index element={<ModuleIndex appId="wms" />} />
           <Route path="orders" element={<WmsOrdersPage />} />
+          <Route path="picklist" element={<WmsPickListPage />} />
+          <Route path="stock" element={<WmsStockPage />} />
           <Route path="purchases" element={<WmsPurchasesPage />} />
           <Route path="dropship" element={<WmsDropshipPage />} />
           <Route path="assistant" element={<WmsAssistantPage />} />

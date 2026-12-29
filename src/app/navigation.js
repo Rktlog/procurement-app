@@ -1,7 +1,7 @@
 import {
   ClipboardList, Search, AlertTriangle, CalendarRange, SlidersHorizontal,
   Palette, ShoppingBag, FileText, Users, Package, Truck, Receipt, ShieldCheck,
-  Warehouse, ShoppingCart, PackagePlus, Handshake, Sparkles,Mail,
+  Warehouse, ShoppingCart, PackagePlus, Handshake, Sparkles,Mail, ListChecks, Boxes,
   Inbox,
 } from 'lucide-react';
 
@@ -110,6 +110,20 @@ export const MODULES = [
         label: 'Orders',
         description: 'Every Shopify order with all its details: items, customer, payment, fulfilment and history.',
         icon: ShoppingCart,
+        platforms: ['shopify'],
+      },
+      {
+        path: '/wms/picklist',
+        label: 'Pick list',
+        description: 'Print one sheet of everything to pick across all unfulfilled orders, with Shopify stock beside each line.',
+        icon: ListChecks,
+        platforms: ['shopify'],
+      },
+      {
+        path: '/wms/stock',
+        label: 'Stock',
+        description: 'Check stock levels live from Shopify: on hand, committed, available and incoming.',
+        icon: Boxes,
         platforms: ['shopify'],
       },
       {
